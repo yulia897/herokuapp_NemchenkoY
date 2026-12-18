@@ -10,6 +10,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class BaseTest {
 
+    protected static final String BASE_URL = System.getProperty(
+            "baseUrl", System.getenv().getOrDefault("BASE_URL", "https://the-internet.herokuapp.com"));
+
     protected WebDriver driver;
     protected WebDriverWait wait;
 
@@ -20,6 +23,10 @@ public abstract class BaseTest {
         ChromeOptions options = configureOptions();
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    protected void open(String path) {
+        driver.get(BASE_URL + path);
     }
 
     @AfterEach

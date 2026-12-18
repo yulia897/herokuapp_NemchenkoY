@@ -16,7 +16,7 @@ public class InputsTest extends BaseTest {
 
     @Test
     public void inputAccepts42() {
-        driver.get("https://the-internet.herokuapp.com/inputs");
+        open("/inputs");
 
         var input = driver.findElement(By.tagName("input"));
         input.clear();

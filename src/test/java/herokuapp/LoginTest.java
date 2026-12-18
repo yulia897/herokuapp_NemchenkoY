@@ -17,7 +17,7 @@ public class LoginTest extends BaseTest {
 
     @Test
     public void loginAsTomsmith() {
-        driver.get("https://the-internet.herokuapp.com/login");
+        open("/login");
 
         driver.findElement(By.id("username")).sendKeys("tomsmith");
         driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");

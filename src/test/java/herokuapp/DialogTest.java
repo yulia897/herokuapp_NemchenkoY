@@ -17,7 +17,7 @@ public class DialogTest extends BaseTest {
 
     @Test
     public void modalDialogOpens() {
-        driver.get("https://the-internet.herokuapp.com/dialog");
+        open("/dialog");
 
         driver.findElement(By.xpath("//button[normalize-space()='Open modal dialog']")).click();
 
